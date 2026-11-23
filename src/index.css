@@ -26,7 +26,7 @@ body {
   margin: 0;
 }
 
-@theme {
+@theme inline {
   /* --------- FONTS ---------- */
   --font-outfit: "Outfit", sans-serif;
   --font-dmsans: "Dm Sans", sans-serif;
@@ -35,7 +35,8 @@ body {
 [data-theme="rise"] {
   /* #fafbe9  #ff961f #413e3f*/
 
-  --key-bgColor: #fffff6;
+  --key-bgColor: #fafbe9;
+  --key-bgColorTo: #fefe80;
   --key-bgColorDark: #ffffd6;
   --key-bgGrayLightColor: #f8f8f8;
   --key-bgGrayDarkColor: #919191;

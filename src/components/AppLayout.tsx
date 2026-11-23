@@ -6,7 +6,7 @@ function AppLayout() {
   return (
     <div
       data-theme="rise"
-      className="w-full min-h-screen grid grid-rows-[auto_1fr_auto] bg-(--key-bgColor) font-dmsans"
+      className="w-full min-h-screen grid grid-rows-[auto_1fr_auto] bg-(--key-bgColor) text-(--key-text) font-dmsans"
     >
       <Nav />
       <main>

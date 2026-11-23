@@ -7,25 +7,8 @@ import { AiFillSetting } from "react-icons/ai";
 import { useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-
-const menuLinks: { label: string; dest: string }[] = [
-  {
-    label: "work",
-    dest: "/#work",
-  },
-  {
-    label: "experience",
-    dest: "/#experience",
-  },
-  {
-    label: "skills",
-    dest: "/#skills",
-  },
-  {
-    label: "connect",
-    dest: "/#connect",
-  },
-];
+import NavMobileMenu from "./NavMobileMenu";
+import { menuLinks } from "../utils/helper";
 
 function Nav() {
   const navigate = useNavigate();
@@ -33,7 +16,7 @@ function Nav() {
   const [themeSelector, setThemeSelector] = useState("rise");
 
   const [openTheme, setOpenTheme] = useState(false);
-  const openThemeRef = useRef<HTMLButtonElement>(null);
+  const openThemeRef = useRef<HTMLDivElement>(null);
   const menuThemeRef = useRef<HTMLDivElement>(null);
 
   function handleOpenTheme() {
@@ -65,29 +48,29 @@ function Nav() {
   }, []);
 
   return (
-    <div className="w-full max-w-[1156px] mx-auto pt-5 pb-2 px-2">
-      <div className="w-full flex justify-between items-center">
+    <div className="w-full max-w-289 mx-auto pt-5 pb-2 px-3 sm:px-10 xl:px-2">
+      <div className="w-full h-full flex justify-between items-center">
         {/* Name and Role */}
         <div
           role="button"
           className="flex flex-col items-start cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <h4 className="font-bold font-outfit text-lg tracking-wider text-(--key-primary-dark) text-shadow-2xs text-shadow-orange-500">
+          <h4 className="font-bold font-outfit text-sm sm:text-[1rem] lg:text-lg tracking-wider text-(--key-primary-dark) text-shadow-2xs text-shadow-orange-500">
             Jaivardhan Singh
           </h4>
-          <p className="text-(--key-text-light) text-sm font-bold pl-px tracking-wide">
+          <p className="text-(--key-text-light) text-[10px] sm:text-xs lg:text-sm font-bold pl-px tracking-wide">
             Full-Stack Developer
           </p>
         </div>
 
         {/* Menu */}
-        <ul className="hidden lg:flex justify-center items-center gap-10 px-5">
+        <ul className="hidden md:flex justify-center items-center gap-10 px-5">
           {menuLinks.map((menuLink) => (
             <li
               key={menuLink.label}
               role="button"
-              className="tracking-wide text-lg font-bold text-(--key-text) hover:text-(--key-primary-dark) cursor-pointer transition-all duration-200 ease-in"
+              className="tracking-wide lg:text-lg font-bold text-(--key-text) hover:text-(--key-primary-dark) cursor-pointer transition-all duration-200 ease-in"
             >
               {menuLink.label}
             </li>
@@ -95,12 +78,12 @@ function Nav() {
         </ul>
 
         {/* Theme selector */}
-        <button
-          className="hidden lg:inline-block cursor-pointer relative"
+        <div
+          className="hidden md:inline-block cursor-pointer relative"
           onClick={handleOpenTheme}
           ref={openThemeRef}
         >
-          <AiFillSetting className="size-5" />
+          <AiFillSetting className="size-4 lg:size-5" />
           <AnimatePresence>
             {openTheme && (
               <motion.div
@@ -180,7 +163,13 @@ function Nav() {
               </motion.div>
             )}
           </AnimatePresence>
-        </button>
+        </div>
+
+        {/* Mobile Nav */}
+        <NavMobileMenu
+          themeSelector={themeSelector}
+          handleTheme={handleTheme}
+        />
       </div>
     </div>
   );
