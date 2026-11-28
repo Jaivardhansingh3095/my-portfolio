@@ -1,8 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import AppLayout from "./components/AppLayout";
-import Home from "./pages/Home";
-import BurgerKillaStudy from "./pages/BurgerKillaStudy";
-import KeyTyppStudy from "./pages/KeyTyppStudy";
+import Home from "./pages/Home/Home";
+import KeyTyppStudy from "./pages/KeyTypp Case Study/KeyTyppStudy";
+import BKCaseStudy from "./pages/Burger Killa Case Study/BKCaseStudy";
 
 const router = createBrowserRouter([
   {
@@ -14,7 +14,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/work/burgerkilla",
-        Component: BurgerKillaStudy,
+        Component: BKCaseStudy,
       },
       {
         path: "/work/keyTypp",

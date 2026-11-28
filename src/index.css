@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&family=Story+Script&display=swap");
 
 /* @media (prefers-color-scheme: dark) {
   :root {
@@ -30,6 +30,7 @@ body {
   /* --------- FONTS ---------- */
   --font-outfit: "Outfit", sans-serif;
   --font-dmsans: "Dm Sans", sans-serif;
+  --font-storyscript: "Story Script", sans-serif;
 }
 
 [data-theme="rise"] {
@@ -43,9 +44,15 @@ body {
   --key-primary-dark: #ff8800;
   --key-primary: #ff961f;
   --key-primary-light: #ffa742;
+  --key-primary-to: #df7700;
+  --key-primary-from: #ff9114;
   --key-text: #413e3f;
   --key-text-light: #5c5c5c;
+  --key-text-icon: var(--color-white);
+  --key-inset-shadow: var(--color-orange-600);
+  --key-inset-shadow-hire: var(--color-gray-400);
   --key-ring-dark: #f1f19e;
+  --key-bg-icon-light: var(--color-gray-200);
 }
 
 [data-theme="dream"] {
@@ -54,4 +61,25 @@ body {
   --key-primary-light: #6748af;
   --key-text: #f1f1fe;
   --key-text-light: #ebebf5;
+}
+
+@utility shadow-primary-inset {
+  box-shadow:
+    inset 2px 0.5px 3px var(--key-inset-shadow),
+    inset -2px -4px 3px var(--key-inset-shadow);
+}
+
+@utility shadow-hire-inset {
+  box-shadow:
+    inset 1px 0.5px 3px var(--key-inset-shadow-hire),
+    inset -1px -3px 3px var(--key-inset-shadow-hire);
+}
+
+@utility bg-shimmer-gradient {
+  background-image: linear-gradient(
+    103deg,
+    rgba(202, 204, 204, 0.3) 25%,
+    rgba(255, 252, 252, 0.5) 50%,
+    rgba(194, 194, 194, 0.3) 80%
+  );
 }

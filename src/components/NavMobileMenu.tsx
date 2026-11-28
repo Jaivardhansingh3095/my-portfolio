@@ -111,21 +111,21 @@ function MenuModal({
                 {menuLinks.map((mLinks) => (
                   <li
                     key={mLinks.label}
-                    className="w-full text-center  ring-3 ring-transparent list-none text-2xl font-semibold tracking-wider py-3 px-8 active:text-gray-100 active:bg-(--key-primary-light) active:ring-(--key-primary-dark) active:shadow-2xs active:shadow-gray-700 transition-all duration-100 ease-out"
+                    className="w-full text-center  ring-3 ring-transparent list-none text-lg sm:text-2xl font-semibold tracking-wider py-3 px-8 active:text-gray-100 active:bg-(--key-primary-light) active:ring-(--key-primary-dark) active:shadow-2xs active:shadow-gray-700 transition-all duration-100 ease-out"
                   >
                     {mLinks.label}
                   </li>
                 ))}
               </ul>
-              <span className="w-full text-center  ring-3 ring-transparent list-none text-2xl font-semibold tracking-wider py-3 px-8 flex flex-col items-center gap-5">
+              <span className="w-full text-center  ring-3 ring-transparent list-none text-lg sm:text-2xl font-semibold tracking-wider py-3 px-5 sm:px-8 flex flex-col items-center gap-5">
                 <span>Themes</span>
-                <div className="w-full grid grid-cols-[1fr_1fr_1fr] gap-2  py-2 px-5 text-lg relative bg-(--key-bgGrayLightColor) shadow-[0.5px_2px_1px_1px_var(--key-ring-dark)]">
+                <div className="w-full grid grid-cols-[1fr_1fr_1fr] gap-2  py-2 px-3 sm:px-5 text-sm sm:text-lg relative bg-(--key-bgGrayLightColor) shadow-[0.5px_2px_1px_1px_var(--key-ring-dark)]">
                   <button
                     onClick={() => handleTheme("rise")}
                     className="z-120 flex items-center  gap-2 cursor-pointer"
                   >
                     <WiSunrise
-                      className={` size-6 ${themeSelector !== "rise" ? "text-(--key-primary)" : "text-white"}`}
+                      className={` size-5 sm:size-6 ${themeSelector !== "rise" ? "text-(--key-primary)" : "text-white"}`}
                     />
                     <span
                       className={` tracking-wide ${themeSelector !== "rise" ? "text-(--key-primary)" : "text-white font-bold"}`}
@@ -138,7 +138,7 @@ function MenuModal({
                     className="z-120 flex justify-center items-center gap-2 cursor-pointer"
                   >
                     <WiSunset
-                      className={`size-6 ${themeSelector !== "dawn" ? "text-(--key-primary)" : "text-white"}`}
+                      className={`size-5 sm:size-6 ${themeSelector !== "dawn" ? "text-(--key-primary)" : "text-white"}`}
                     />
                     <span
                       className={`${themeSelector !== "dawn" ? "text-(--key-primary)" : "text-white font-bold"}`}
@@ -151,7 +151,7 @@ function MenuModal({
                     className="z-120  flex justify-center items-center gap-2 cursor-pointer"
                   >
                     <WiNightClear
-                      className={`size-6 ${themeSelector !== "dream" ? "text-(--key-primary)" : "text-white"}`}
+                      className={`size-5 sm:size-6 ${themeSelector !== "dream" ? "text-(--key-primary)" : "text-white"}`}
                     />
                     <span
                       className={`${themeSelector !== "dream" ? "text-(--key-primary)" : "text-white font-bold"}`}
@@ -169,7 +169,7 @@ function MenuModal({
                         damping: 20,
                         stiffness: 250,
                       }}
-                      className={`${themeSelector === "rise" ? "w-[35%]" : themeSelector === "dawn" ? "w-[35%]" : "w-[34%]"} h-full  bg-(--key-primary)`}
+                      className={`${themeSelector === "rise" ? "w-[33%] sm:w-[35%]" : themeSelector === "dawn" ? " w-[33%] sm:w-[35%]" : "w-[33%] sm:w-[34%]"} h-full  bg-(--key-primary)`}
                     ></motion.div>
                   </div>
                 </div>
