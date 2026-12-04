@@ -1,49 +1,63 @@
 import { PiFoldersFill } from "react-icons/pi";
 import { HiMiniArrowSmallRight } from "react-icons/hi2";
+import { useNavigate } from "react-router";
+import ImageCarousel from "../../../components/ImageCarousel";
+import { Fragment } from "react/jsx-runtime";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
-const keytyppStack = ["react", "tailwind"];
+const keytyppStack = ["frontend", "react", "tailwind"];
 
 function Projects() {
+  const navigate = useNavigate();
+
   return (
-    <section className="mt-10 sm:mt-25 md:-mt-10 xl:w-289 h-auto md:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col">
+    <section
+      id="work"
+      className="mt-10 sm:mt-25 md:-mt-10 xl:w-289 h-auto md:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col"
+    >
       <h2 className="flex items-center gap-4 pt-10 pb-5 text-xl md:text-2xl font-outfit text-(--key-text-light) font-semibold">
         <span>My Work</span>
         <PiFoldersFill />
       </h2>
       <div className="grow md:px-5 pt-2 sm:pt-10 flex flex-col gap-10 sm:gap-15">
-        <div className="w-full flex lg:flex-row flex-col">
+        <div className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10">
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
             <h3 className=" w-full flex flex-col sm:flex-row sm:items-end sm:justify-between">
               <span className="text-lg md:text-xl font-bold">Burger Killa</span>
               <span className="flex items-center gap-3">
                 {bgKillaStack.map((val) => (
-                  <>
-                    <span key={val} className={`text-sm font-light`}>
-                      {val}
-                    </span>
+                  <Fragment key={val}>
+                    <span className={`text-sm font-light`}>{val}</span>
                     {val !== "web app" && (
                       <span className="w-1 h-1 bg-(--key-text) rounded-full" />
                     )}
-                  </>
+                  </Fragment>
                 ))}
               </span>
             </h3>
-            <p className="text-sm md:text-[1rem]">
+            <p className="text-sm lg:text-[1rem]">
               Burger Killa delivers gourmet burgers to your door via a fast
               MERN-stack web app, secured with JWT authentication and seamless
               Razorpay checkouts.
             </p>
             <div className="flex items-center gap-5">
-              <button className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer">
+              <a
+                role="button"
+                href="https://burger-killa.vercel.app/"
+                target="blank"
+                className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+              >
                 <span className="flex justify-center items-center gap-1 w-17 sm:w-20">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Live
                   </span>
                   <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
                 </span>
-              </button>
-              <button className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer">
+              </a>
+              <button
+                onClick={() => navigate("/work/burgerkilla")}
+                className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+              >
                 <span className="flex justify-center items-center gap-1 w-30 sm:w-35">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Case Study
@@ -53,7 +67,14 @@ function Projects() {
               </button>
             </div>
           </div>
-          <div className="flex-1/2"></div>
+          <div className="lg:flex-1/2">
+            <ImageCarousel
+              lable="bk"
+              imgWidth="w-110"
+              imgHeight="h-70"
+              imgQuality="low"
+            />
+          </div>
         </div>
 
         <div className="mx-auto w-1/2 h-px bg-(--key-text-light)" />
@@ -64,18 +85,16 @@ function Projects() {
               <span className="text-lg md:text-xl font-bold">KeyTypp</span>
               <span className="flex items-center gap-3">
                 {keytyppStack.map((val) => (
-                  <>
-                    <span key={val} className={`text-sm font-light`}>
-                      {val}
-                    </span>
+                  <Fragment key={val}>
+                    <span className={`text-sm font-light`}>{val}</span>
                     {val !== "tailwind" && (
                       <span className="w-1 h-1 bg-(--key-text) rounded-full" />
                     )}
-                  </>
+                  </Fragment>
                 ))}
               </span>
             </h3>
-            <p className="text-sm md:text-[1rem]">
+            <p className="text-sm lg:text-[1rem]">
               Keytypp is a sleek typing practice web app featuring free,
               customizable keyboard components to boost your speed and accuracy.
             </p>
@@ -88,7 +107,10 @@ function Projects() {
                   <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
                 </span>
               </button>
-              <button className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer">
+              <button
+                onClick={() => navigate("/work/keytypp")}
+                className="group bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+              >
                 <span className="flex justify-center items-center gap-1 w-30 sm:w-35">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Case Study

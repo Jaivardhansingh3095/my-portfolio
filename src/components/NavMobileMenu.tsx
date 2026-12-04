@@ -8,7 +8,7 @@ function NavMobileMenu({
   handleTheme,
   themeSelector,
 }: {
-  handleTheme: any;
+  handleTheme: (val: string) => void;
   themeSelector: string;
 }) {
   const [openMenu, setOpenMenu] = useState(false);
@@ -50,7 +50,7 @@ function NavMobileMenu({
       {openMenu && (
         <MenuModal
           open={openMenu}
-          handle={handleOpenMenu}
+          handleOpen={handleOpenMenu}
           handleTheme={handleTheme}
           themeSelector={themeSelector}
         ></MenuModal>
@@ -61,17 +61,18 @@ function NavMobileMenu({
 
 export default NavMobileMenu;
 
-function MenuModal({
-  open,
-  handle,
-  handleTheme,
-  themeSelector,
-}: {
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+interface MenuModalProps {
   open: boolean;
-  handle: any;
-  handleTheme: any;
+  handleOpen: () => void; // Or (isOpen: boolean) => void if it toggles a state
+  handleTheme: (val: string) => void; // Assumes it receives the selected theme string
   themeSelector: string;
-}) {
+}
+
+function MenuModal({ open, handleTheme, themeSelector }: MenuModalProps) {
   return createPortal(
     <AnimatePresence>
       {open && (

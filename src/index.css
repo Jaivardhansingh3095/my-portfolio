@@ -89,3 +89,21 @@ body {
     rgba(194, 194, 194, 0.3) 80%
   );
 }
+
+@utility shadow-img-lr {
+  box-shadow:
+    1px 0.5px 2px var(--key-primary-dark),
+    0.5px 0.5px 3px var(--key-primary-dark);
+}
+
+@utility shadow-img-l-hover {
+  box-shadow:
+    0.5px 1px 3px var(--key-primary-dark),
+    -2px -0.5px 5px 1px var(--key-primary-dark);
+}
+
+@utility shadow-img-r-hover {
+  box-shadow:
+    2px 1px 5px 1px var(--key-primary-dark),
+    -0.5px -0.5px 3px var(--key-primary-dark);
+}

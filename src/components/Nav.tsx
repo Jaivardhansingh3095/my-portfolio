@@ -70,6 +70,7 @@ function Nav() {
             <li
               key={menuLink.label}
               role="button"
+              onClick={() => navigate(menuLink.dest)}
               className="tracking-wide lg:text-lg font-bold text-(--key-text) hover:text-(--key-primary-dark) cursor-pointer transition-all duration-200 ease-in"
             >
               {menuLink.label}

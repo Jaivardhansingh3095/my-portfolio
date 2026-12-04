@@ -11,7 +11,7 @@ function Hero() {
   return (
     <section className="max-w-289 h-auto md:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex md:flex-row flex-col">
       {/* Introduction */}
-      <div className="md:flex-2/5 xl:flex-1/2 h-full flex flex-col pt-15 sm:pt-20">
+      <div className="md:flex-2/5 xl:flex-1/2 h-full flex flex-col pt-15 sm:pt-30">
         <motion.h1
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -80,7 +80,7 @@ function Hero() {
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.3, ease: "easeOut" }}
-          className="mt-15 md:mt-20 lg:mt-30 flex justify-center md:justify-start items-center gap-3"
+          className="mt-15 md:mt-20 lg:mt-25 flex justify-center md:justify-start items-center gap-3"
         >
           <motion.div
             role="button"
