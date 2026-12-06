@@ -48,7 +48,7 @@ function Nav() {
   }, []);
 
   return (
-    <div className="w-full max-w-289 mx-auto pt-5 pb-2 px-3 sm:px-10 xl:px-2">
+    <div className="unselectable w-full max-w-289 mx-auto pt-5 pb-2 px-3 sm:px-10 xl:px-2">
       <div className="w-full h-full flex justify-between items-center">
         {/* Name and Role */}
         <div

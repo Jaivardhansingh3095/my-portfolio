@@ -44,7 +44,7 @@ function Hero() {
         >
           <motion.button
             whileHover="hover"
-            className="overflow-hidden py-2.5 sm:py-3 px-5 sm:px-7 lg:px-10 bg-(--key-primary) font-semibold text-white tracking-wider text-shadow-2xs text-shadow-gray-950 rounded-sm shadow-primary-inset cursor-pointer relative hover:-translate-y-px active:translate-y-0 transition-all duration-200 ease-out"
+            className="overflow-hidden unselectable py-2.5 sm:py-3 px-5 sm:px-7 lg:px-10 bg-(--key-primary) font-semibold text-white tracking-wider text-shadow-2xs text-shadow-gray-950 rounded-sm shadow-primary-inset cursor-pointer relative hover:-translate-y-px active:translate-y-0 transition-all duration-200 ease-out"
           >
             <span className="relative z-10">Resume</span>
             <motion.span
@@ -61,7 +61,7 @@ function Hero() {
           </motion.button>
           <motion.button
             whileHover="hover"
-            className="overflow-hidden py-2.5 sm:py-3 px-5 sm:px-7 lg:px-10 bg-gray-50 font-semibold text-(--key-primary-to) hover:text-white tracking-wider rounded-sm shadow-hire-inset cursor-pointer relative  transition-all duration-400 ease-out"
+            className="overflow-hidden unselectable py-2.5 sm:py-3 px-5 sm:px-7 lg:px-10 bg-gray-50 font-semibold text-(--key-primary-to) hover:text-white tracking-wider rounded-sm shadow-hire-inset cursor-pointer relative  transition-all duration-400 ease-out"
           >
             <span className="relative z-10">Hire Me!</span>
             <motion.span
@@ -80,7 +80,7 @@ function Hero() {
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.3, ease: "easeOut" }}
-          className="mt-15 md:mt-20 lg:mt-25 flex justify-center md:justify-start items-center gap-3"
+          className="unselectable mt-15 md:mt-20 lg:mt-25 flex justify-center md:justify-start items-center gap-3"
         >
           <motion.div
             role="button"

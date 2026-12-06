@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { label } from "motion/react-client";
 
 const bkImages: { srcLow: string; srcHigh: string; alt: string }[] = [
   {
@@ -39,6 +40,34 @@ const bkImages: { srcLow: string; srcHigh: string; alt: string }[] = [
   },
 ];
 
+const keytyppImages: { srcLow: string; srcHigh: string; alt: string }[] = [
+  {
+    srcLow: "/img/keytypp/keytypp_home_low.webp",
+    srcHigh: "/img/keytypp/keytypp_home_high.webp",
+    alt: "keytypp home page",
+  },
+  {
+    srcLow: "/img/keytypp/keytypp_home_theme_low.webp",
+    srcHigh: "/img/keytypp/keytypp_home_theme_high.webp",
+    alt: "keytypp new theme home page",
+  },
+  {
+    srcLow: "/img/keytypp/keytypp_setting_low.webp",
+    srcHigh: "/img/keytypp/keytypp_setting_high.webp",
+    alt: "keytypp setting page",
+  },
+  {
+    srcLow: "/img/keytypp/keytypp_custom_text_low.webp",
+    srcHigh: "/img/keytypp/keytypp_custom_text_high.webp",
+    alt: "keytypp custom text modal",
+  },
+  {
+    srcLow: "/img/keytypp/keytypp_test_duration_low.webp",
+    srcHigh: "/img/keytypp/keytypp_test_duration_high.webp",
+    alt: "keytypp test duration modal",
+  },
+];
+
 function ImageCarousel({
   lable,
   imgWidth,
@@ -52,7 +81,8 @@ function ImageCarousel({
 }) {
   const [curImg, setCurImg] = useState(0);
 
-  const projectImages = lable === "bk" ? bkImages : [];
+  const projectImages =
+    lable === "bk" ? bkImages : lable === "keytypp" ? keytyppImages : [];
 
   function handleCurImg(val: number) {
     setCurImg((prev) => {
@@ -64,19 +94,17 @@ function ImageCarousel({
     });
   }
 
-  console.log(curImg);
-
   return (
     <div className="w-full h-full flex justify-center items-center gap-3">
       <span
         role="button"
         onClick={() => handleCurImg(-1)}
-        className=" py-2 px-3.5 bg-white rounded-full shadow-img-lr text-(--key-primary) text-sm cursor-pointer hover:shadow-img-l-hover transition-all duration-300 ease-linear"
+        className="hidden xs:inline-block unselectable py-2 px-3.5 bg-white rounded-full shadow-img-lr text-(--key-primary) text-sm cursor-pointer hover:shadow-img-l-hover transition-all duration-300 ease-linear"
       >
         {"<"}
       </span>
       <div
-        className={`${imgWidth ? imgWidth : "w-110"} ${imgHeight ? imgHeight : "h-70"} rounded-sm ring-2 ring-(--key-primary) overflow-hidden`}
+        className={`${imgWidth ? imgWidth : "w-110"} ${imgHeight ? imgHeight : "h-70"} rounded-sm ring-2 ring-(--key-primary) overflow-hidden relative`}
       >
         {projectImages.map((image, i) => (
           <motion.img
@@ -84,9 +112,23 @@ function ImageCarousel({
             initial={{
               opacity: curImg === i ? 1 : 0,
               translateX:
-                curImg === i ? 0 : curImg < i ? `-${100 * i}%` : `${100 * i}%`,
+                curImg === i
+                  ? 0
+                  : curImg > i
+                    ? `-${100 * (curImg - i)}%`
+                    : `${100 * (i - curImg)}%`,
             }}
-            className="w-full h-full rounded-sm"
+            animate={{
+              opacity: curImg === i ? 1 : 0,
+              translateX:
+                curImg === i
+                  ? 0
+                  : curImg > i
+                    ? `-${100 * (curImg - i)}%`
+                    : `${100 * (i - curImg)}%`,
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className="absolute inset-0 w-full h-full rounded-sm unselectable"
             src={imgQuality === "low" ? image.srcLow : image.srcHigh}
           />
         ))}
@@ -95,7 +137,7 @@ function ImageCarousel({
       <span
         role="button"
         onClick={() => handleCurImg(1)}
-        className=" py-2 px-3.5 bg-white rounded-full shadow-img-lr text-(--key-primary) text-sm cursor-pointer hover:shadow-img-r-hover transition-all duration-300 ease-linear"
+        className="hidden xs:inline-block unselectable py-2 px-3.5 bg-white rounded-full shadow-img-lr text-(--key-primary) text-sm cursor-pointer hover:shadow-img-r-hover transition-all duration-300 ease-linear"
       >
         {">"}
       </span>

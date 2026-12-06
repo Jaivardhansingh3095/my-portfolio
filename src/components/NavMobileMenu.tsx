@@ -99,7 +99,7 @@ function MenuModal({ open, handleTheme, themeSelector }: MenuModalProps) {
           exit="close"
           style={{ willChange: "clip-path" }} //force GPU acceleration
           onClick={(e) => e.stopPropagation()}
-          className="fixed z-90 inset-0 max-w-full max-h-screen bg-linear-220 from-yellow-100 from-60% to-100% to-yellow-300"
+          className="unselectable fixed z-90 inset-0 max-w-full max-h-screen bg-linear-220 from-yellow-100 from-60% to-100% to-yellow-300"
         >
           <div className="w-full h-full flex justify-center items-center">
             <motion.div
