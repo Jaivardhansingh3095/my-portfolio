@@ -173,7 +173,11 @@ function Hero() {
             variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
             initial="hidden"
             animate="visible"
-            transition={{ delay: 1, staggerChildren: 0.03 }}
+            transition={{
+              delay: 0.7,
+              staggerChildren: 0.04,
+              ease: "linear",
+            }}
           >
             {message.split("").map((ch, i) => (
               <motion.span

@@ -3,6 +3,8 @@ import { HiMiniArrowSmallRight } from "react-icons/hi2";
 import { useNavigate } from "react-router";
 import ImageCarousel from "../../../components/ImageCarousel";
 import { Fragment } from "react/jsx-runtime";
+import { motion } from "motion/react";
+import { useRef } from "react";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
 const keytyppStack = ["frontend", "react", "tailwind"];
@@ -20,7 +22,12 @@ function Projects() {
         <PiFoldersFill />
       </h2>
       <div className="lg:grow md:px-5 pt-2 sm:pt-10 pb-2 sm:pb-10 flex flex-col gap-10 sm:gap-15">
-        <div className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10">
+        <motion.div
+          initial={{ y: 10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
+        >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
             <h3 className=" w-full flex flex-col sm:flex-row sm:items-end sm:justify-between">
               <span className="text-lg md:text-xl font-bold">Burger Killa</span>
@@ -75,11 +82,21 @@ function Projects() {
               imgQuality="low"
             />
           </div>
-        </div>
+        </motion.div>
 
-        <div className="mx-auto w-1/2 h-px bg-(--key-text-light)" />
+        <motion.div
+          initial={{ y: 10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="mx-auto w-1/2 h-px bg-(--key-text-light)"
+        />
 
-        <div className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10">
+        <motion.div
+          initial={{ y: 10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
+        >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
             <h3 className=" w-full flex flex-col sm:flex-row sm:items-end sm:justify-between">
               <span className="text-lg md:text-xl font-bold">KeyTypp</span>
@@ -128,7 +145,7 @@ function Projects() {
               imgQuality="low"
             />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

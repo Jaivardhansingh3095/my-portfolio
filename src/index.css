@@ -33,8 +33,9 @@ body {
   --font-storyscript: "Story Script", sans-serif;
 
   /* Add a custom extra-small breakpoint */
+  --breakpoint-sms: 36.25rem;
   --breakpoint-xs: 30rem; /* ~480px */
-  --breakpoint-xss: 22.5rem;
+  --breakpoint-xss: 22.5rem; /* ~360px */
 }
 
 [data-theme="rise"] {
@@ -117,7 +118,7 @@ body {
   user-select: none;
 }
 
-@utility hex-clipped {
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  rotate: 90deg;
+@utility responsive-icon {
+  width: 100px;
+  height: 100px;
 }

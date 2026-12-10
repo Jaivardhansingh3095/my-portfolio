@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { label } from "motion/react-client";
 
 const bkImages: { srcLow: string; srcHigh: string; alt: string }[] = [
   {
@@ -127,7 +126,7 @@ function ImageCarousel({
                     ? `-${100 * (curImg - i)}%`
                     : `${100 * (i - curImg)}%`,
             }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            transition={{ type: "spring", stiffness: 350, damping: 30 }}
             className="absolute inset-0 w-full h-full rounded-sm unselectable"
             src={imgQuality === "low" ? image.srcLow : image.srcHigh}
           />
