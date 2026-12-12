@@ -6,7 +6,7 @@ interface HexItem {
   row: number;
   col: number;
   rowOffsetCols?: number; // shifts a row horizontally in column units (e.g., 0.5 = half-hex stagger)
-  rowS: number; //for device width size lower than 480px
+  rowS: number; //for device width size lower than 580px
   colS: number;
   rowOffsetColsS?: number;
 }
@@ -50,6 +50,15 @@ const HEX_ITEMS: HexItem[] = [
     rowS: 1,
     colS: 2,
     rowOffsetColsS: 0.5,
+  },
+  {
+    label: "python",
+    row: 1,
+    col: 3,
+    rowOffsetCols: 0.5,
+    rowS: 0,
+    colS: 1,
+    rowOffsetColsS: 1,
   },
 
   // Row 2 (4 items)
@@ -166,7 +175,7 @@ export function TechStackHoneycomb() {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Matches your path's aspect ratio (~1.2435 : 1.107) and interlocking vertical step
+  // Matches path aspect ratio (~1.2435 : 1.107) and interlocking vertical step
   const stepX = hexSize * 0.96;
   const stepY = hexSize * 0.72;
   const clusterWidth =
@@ -177,7 +186,7 @@ export function TechStackHoneycomb() {
   return (
     <div
       ref={containerRef}
-      className=" w-full h-full relative flex sms:items-center sms:justify-center overflow-hidden"
+      className=" w-full h-full relative flex items-center justify-center"
     >
       <div
         className="relative sms:shrink-0"

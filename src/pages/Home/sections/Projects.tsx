@@ -3,29 +3,54 @@ import { HiMiniArrowSmallRight } from "react-icons/hi2";
 import { useNavigate } from "react-router";
 import ImageCarousel from "../../../components/ImageCarousel";
 import { Fragment } from "react/jsx-runtime";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useRef } from "react";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
 const keytyppStack = ["frontend", "react", "tailwind"];
 
+const divVariants: Variants = {
+  offscreen: {
+    y: 10,
+    opacity: 0,
+  },
+  onscreen: {
+    y: 0,
+    opacity: 1,
+  },
+};
+
 function Projects() {
   const navigate = useNavigate();
 
   return (
-    <section
+    <motion.section
       id="work"
-      className="mt-10 sm:mt-25 md:-mt-10 mb-10 lg:mb-40 xl:mb-20 xl:w-289 h-auto lg:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col"
+      className="mt-10 sm:mt-20 md:-mt-5 mb-10 lg:mb-40 xl:mb-20 xl:w-289 h-auto lg:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col"
     >
       <h2 className="flex items-center gap-4 pt-10 pb-5 text-xl md:text-2xl font-outfit text-(--key-text-light) font-semibold">
         <span>My Work</span>
         <PiFoldersFill />
       </h2>
-      <div className="lg:grow md:px-5 pt-2 sm:pt-10 pb-2 sm:pb-10 flex flex-col gap-10 sm:gap-15">
+      <motion.div className="lg:grow md:px-5 pt-2 sm:pt-10 pb-2 sm:pb-10 flex flex-col gap-10 sm:gap-15">
         <motion.div
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          // variants={divVariants}
+          // initial="offscreen"
+          // whileInView="onscreen"
+          // viewport={{ once: true, amount: "some" }}
+          // transition={{
+          //   type: "spring",
+          //   damping: 30,
+          //   stiffness: 300,
+          // }}
+          initial={{ y: 40, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{
+            type: "spring",
+            damping: 30,
+            stiffness: 300,
+          }}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
@@ -48,30 +73,44 @@ function Projects() {
               Razorpay checkouts.
             </p>
             <div className="flex items-center gap-5">
-              <a
+              <motion.a
                 role="button"
                 href="https://burger-killa.vercel.app/"
                 target="blank"
-                className="group unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+                whileHover="move"
+                className="unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
               >
-                <span className="flex justify-center items-center gap-1 w-17 sm:w-20">
+                <span className="flex justify-center items-center w-17 sm:w-20">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Live
                   </span>
-                  <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
+                  <motion.div
+                    variants={{ move: { x: 5 } }}
+                    initial={{ x: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <HiMiniArrowSmallRight className="size-5 sm:size-6" />
+                  </motion.div>
                 </span>
-              </a>
-              <button
+              </motion.a>
+              <motion.button
+                whileHover="move"
                 onClick={() => navigate("/work/burgerkilla")}
-                className="group unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+                className="unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
               >
-                <span className="flex justify-center items-center gap-1 w-30 sm:w-35">
+                <span className="flex justify-center items-center w-30 sm:w-35">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Case Study
                   </span>
-                  <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
+                  <motion.div
+                    variants={{ move: { x: 5 } }}
+                    initial={{ x: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <HiMiniArrowSmallRight className="size-5 sm:size-6 " />
+                  </motion.div>
                 </span>
-              </button>
+              </motion.button>
             </div>
           </div>
           <div className="lg:flex-1/2">
@@ -84,17 +123,10 @@ function Projects() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="mx-auto w-1/2 h-px bg-(--key-text-light)"
-        />
+        <motion.div className="mx-auto w-1/2 h-px bg-(--key-text-light)" />
 
         <motion.div
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          variants={divVariants}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
@@ -116,25 +148,41 @@ function Projects() {
               customizable keyboard components to boost your speed and accuracy.
             </p>
             <div className="flex items-center gap-5">
-              <button className="group unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer">
+              <motion.a
+                whileHover="move"
+                className="unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+              >
                 <span className="flex justify-center items-center gap-1 w-17 sm:w-20">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Live
                   </span>
-                  <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
+                  <motion.div
+                    variants={{ move: { x: 5 } }}
+                    initial={{ x: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <HiMiniArrowSmallRight className="size-5 sm:size-6" />
+                  </motion.div>
                 </span>
-              </button>
-              <button
+              </motion.a>
+              <motion.button
+                whileHover="move"
                 onClick={() => navigate("/work/keytypp")}
-                className="group unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
+                className="unselectable bg-(--key-primary) text-(--key-text-icon) py-1.5 sm:py-2 px-2 sm:px-3 md:px-4 rounded-md shadow-primary-inset-light hover:bg-(--key-primary-light) hover:transition-all hover:duration-200 hover:ease-linear cursor-pointer"
               >
                 <span className="flex justify-center items-center gap-1 w-30 sm:w-35">
                   <span className="tracking-wider font-semibold text-sm sm:text-[1rem]">
                     Case Study
                   </span>
-                  <HiMiniArrowSmallRight className="size-5 sm:size-6 group-hover:ml-1 transition-all duration-200 ease-in" />
+                  <motion.div
+                    variants={{ move: { x: 5 } }}
+                    initial={{ x: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <HiMiniArrowSmallRight className="size-5 sm:size-6" />
+                  </motion.div>
                 </span>
-              </button>
+              </motion.button>
             </div>
           </div>
           <div className="lg:flex-1/2">
@@ -146,8 +194,8 @@ function Projects() {
             />
           </div>
         </motion.div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }
 

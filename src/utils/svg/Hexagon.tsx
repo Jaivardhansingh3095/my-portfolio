@@ -158,7 +158,10 @@ function Hexagon({ label, width, height, ...props }: HexagonProps) {
         <linearGradient id={hexGradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="20%" stopColor={`${labelStopColors[label].first}`} />
           <stop offset="50%" stopColor={`${labelStopColors[label].second}`} />
-          <stop offset="80%" stopColor={`${labelStopColors[label].first}`} />
+          <stop
+            offset="80%"
+            stopColor={`${label !== "python" ? labelStopColors[label].first : labelStopColors[label].third}`}
+          />
         </linearGradient>
 
         <linearGradient id={hexGradHoverId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -172,7 +175,7 @@ function Hexagon({ label, width, height, ...props }: HexagonProps) {
           />
           <stop
             offset="80%"
-            stopColor={`${labelStopColors[label].firstHover}`}
+            stopColor={`${label !== "python" ? labelStopColors[label].firstHover : labelStopColors[label].thirdHover}`}
           />
         </linearGradient>
 
@@ -208,7 +211,7 @@ function Hexagon({ label, width, height, ...props }: HexagonProps) {
         style={{
           fill: `url(#${hexGradHoverId})`,
           opacity: isHover ? 1 : 0,
-          transform: "opacity 300ms linear",
+          transition: "opacity 200ms linear",
         }}
       />
       <text
@@ -221,7 +224,7 @@ function Hexagon({ label, width, height, ...props }: HexagonProps) {
         pointerEvents="none"
         style={{
           fill: isHover ? "#ffffff" : "#52606d",
-          transition: "fill 200ms linear",
+          transition: "fill 100ms linear",
         }}
         className="text-[3px] sm:text-[4px] tracking-[0.25px]"
       >
