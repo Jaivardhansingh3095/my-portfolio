@@ -13,7 +13,7 @@ function Hero() {
       {/* Introduction */}
       <div className="md:flex-2/5 xl:flex-1/2 h-full flex flex-col pt-15 sm:pt-30">
         <motion.h1
-          initial={{ y: 10, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="px-5 sm:px-15 md:px-0 text-center md:text-left w-full text-2xl md:text-xl lg:text-2xl xl:text-4xl font-semibold font-outfit [word-spacing:2px]"
@@ -25,7 +25,7 @@ function Hero() {
           who knows how software breaks.
         </motion.h1>
         <motion.p
-          initial={{ y: 10, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.3, ease: "easeOut" }}
           className="text-center md:text-left px-5 sm:px-15 md:px-0 text-sm lg:text-[1rem] xl:text-lg mt-5 md:pr-1 lg:pr-5 font-dmsans font-extralight [word-spacing:1px]"
@@ -37,7 +37,7 @@ function Hero() {
 
         {/* Resume and Hire buttons */}
         <motion.div
-          initial={{ y: 10, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.3, ease: "easeOut" }}
           className="text-sm sm:text-[1rem] lg:text-lg mt-10 lg:mt-15 flex justify-center md:justify-start items-center gap-5 lg:gap-10"
@@ -77,7 +77,7 @@ function Hero() {
 
         {/* Social media connect buttons */}
         <motion.div
-          initial={{ y: 10, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.3, ease: "easeOut" }}
           className="unselectable mt-15 md:mt-20 lg:mt-25 flex justify-center md:justify-start items-center gap-3"

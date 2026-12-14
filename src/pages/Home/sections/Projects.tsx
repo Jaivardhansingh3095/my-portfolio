@@ -4,14 +4,13 @@ import { useNavigate } from "react-router";
 import ImageCarousel from "../../../components/ImageCarousel";
 import { Fragment } from "react/jsx-runtime";
 import { motion, type Variants } from "motion/react";
-import { useRef } from "react";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
 const keytyppStack = ["frontend", "react", "tailwind"];
 
 const divVariants: Variants = {
   offscreen: {
-    y: 10,
+    y: 100,
     opacity: 0,
   },
   onscreen: {
@@ -26,30 +25,21 @@ function Projects() {
   return (
     <motion.section
       id="work"
-      className="mt-10 sm:mt-20 md:-mt-5 mb-10 lg:mb-40 xl:mb-20 xl:w-289 h-auto lg:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col"
+      className="mt-10 sm:mt-20 md:-mt-25 lg:-mt-10 mb-10 lg:mb-40 xl:mb-20 xl:w-289 h-auto lg:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex flex-col"
     >
       <h2 className="flex items-center gap-4 pt-10 pb-5 text-xl md:text-2xl font-outfit text-(--key-text-light) font-semibold">
         <span>My Work</span>
         <PiFoldersFill />
       </h2>
-      <motion.div className="lg:grow md:px-5 pt-2 sm:pt-10 pb-2 sm:pb-10 flex flex-col gap-10 sm:gap-15">
+      <motion.div className="lg:grow md:px-5 pt-2 sm:pt-10 pb-2 sm:pb-10 flex flex-col gap-15 sm:gap-25">
         <motion.div
-          // variants={divVariants}
-          // initial="offscreen"
-          // whileInView="onscreen"
-          // viewport={{ once: true, amount: "some" }}
-          // transition={{
-          //   type: "spring",
-          //   damping: 30,
-          //   stiffness: 300,
-          // }}
-          initial={{ y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
+          variants={divVariants}
+          initial="offscreen"
+          whileInView="onscreen"
           viewport={{ once: true, amount: "some" }}
           transition={{
-            type: "spring",
-            damping: 30,
-            stiffness: 300,
+            duration: 0.6,
+            ease: "easeOut",
           }}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
@@ -123,10 +113,23 @@ function Projects() {
           </div>
         </motion.div>
 
-        <motion.div className="mx-auto w-1/2 h-px bg-(--key-text-light)" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewport={{ once: true, amount: "some" }}
+          className="mx-auto w-1/2 h-px bg-(--key-text-light)"
+        />
 
         <motion.div
           variants={divVariants}
+          initial="offscreen"
+          whileInView="onscreen"
+          viewport={{ once: true, amount: "some" }}
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+          }}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">

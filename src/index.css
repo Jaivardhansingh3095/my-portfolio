@@ -122,3 +122,21 @@ body {
   width: 100px;
   height: 100px;
 }
+
+@utility shadow-techstack-model-left {
+  box-shadow:
+    1px 0.5px 2px var(--key-primary-dark),
+    0.5px 0.5px 3px var(--key-primary-dark);
+}
+
+@utility shadow-techstack-model-right {
+  box-shadow:
+    0px 0.5px 2px var(--key-primary-dark),
+    -1px 0.5px 3px var(--key-primary-dark);
+}
+
+@utility shadow-techstack-model-center {
+  box-shadow:
+    0.5px 1px 2px var(--key-primary-dark),
+    -0.5px 1px 3px var(--key-primary-dark);
+}
