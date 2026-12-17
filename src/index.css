@@ -53,11 +53,23 @@ body {
   --key-primary-from: #ff9114;
   --key-text: #413e3f;
   --key-text-light: #5c5c5c;
+  --key-text-extra-light: #898989;
+  --key-section-border: var(--color-gray-300);
   --key-text-icon: var(--color-white);
   --key-inset-shadow: var(--color-orange-600);
   --key-inset-shadow-hire: var(--color-gray-400);
   --key-ring-dark: #f1f19e;
   --key-bg-icon-light: var(--color-gray-200);
+  --key-hex-tooltip-bg: color-mix(
+    in srgb,
+    var(--color-gray-100) 40%,
+    transparent
+  );
+  --key-hex-tooltip-bg-tab: color-mix(
+    in srgb,
+    var(--color-gray-50) 90%,
+    transparent
+  );
 }
 
 [data-theme="dream"] {
@@ -93,6 +105,10 @@ body {
     rgba(255, 252, 252, 0.5) 50%,
     rgba(194, 194, 194, 0.3) 80%
   );
+}
+
+@utility shadow-project-border {
+  box-shadow: 0px 1px 15px 0.5px var(--key-primary-light);
 }
 
 @utility shadow-img-lr {

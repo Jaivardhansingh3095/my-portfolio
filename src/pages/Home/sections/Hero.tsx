@@ -9,7 +9,7 @@ const message = "Based in Jaipur • Open to Full-Time • Willing to Relocate";
 
 function Hero() {
   return (
-    <section className="max-w-289 h-auto md:h-screen mx-auto px-3 sm:px-10 xl:px-2 flex md:flex-row flex-col">
+    <section className="max-w-289 h-auto md:h-[95vh] mx-auto px-3 sm:px-10 xl:px-2 flex md:flex-row flex-col">
       {/* Introduction */}
       <div className="md:flex-2/5 xl:flex-1/2 h-full flex flex-col pt-15 sm:pt-30">
         <motion.h1

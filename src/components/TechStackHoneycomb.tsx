@@ -1,6 +1,27 @@
+import { TbReportAnalytics } from "react-icons/tb";
+import { IoIosClose } from "react-icons/io";
+
 import React, { useEffect, useRef, useState } from "react";
-import Hexagon from "../utils/svg/Hexagon";
 import { AnimatePresence, motion } from "motion/react";
+
+import Hexagon from "../utils/svg/Hexagon";
+
+const HEX_DURATION: { [key: string]: number } = {
+  js: 0.3,
+  html: 0.6,
+  css: 0.7,
+  ts: 0.6,
+  react: 0.7,
+  next: 0.6,
+  node: 0.7,
+  tw: 0.8,
+  motion: 0.8,
+  ex: 0.8,
+  psql: 0.8,
+  python: 0.8,
+  sass: 0.85,
+  mongo: 0.85,
+};
 
 interface HexItem {
   label: React.ComponentProps<typeof Hexagon>["label"];
@@ -161,7 +182,9 @@ function getResponsiveHexWidth(width: number): number {
 
 export function TechStackHoneycomb() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [hexSize, setHexSize] = useState<number>(96);
+  const [hexSize, setHexSize] = useState<number>(() => {
+    return getResponsiveHexWidth(window.innerWidth);
+  });
   const [sideLabel, setSideLabel] = useState<string>("");
   const [openToolTip, setOpenToolTip] = useState<boolean>(false);
   const [devWidth, setDevWidth] = useState<number>(window.innerWidth);
@@ -184,7 +207,7 @@ export function TechStackHoneycomb() {
   // Matches path aspect ratio (~1.2435 : 1.107) and interlocking vertical step
   const stepX = hexSize * 0.96;
   const stepY = hexSize * 0.72;
-  const clusterWidth = devWidth > 580 ? hexSize * 5.2 : hexSize * 3.3;
+  const clusterWidth = devWidth > 580 ? hexSize * 5.5 : hexSize * 3.3;
   const clusterHeight = devWidth > 580 ? hexSize * 3.4 : hexSize * 5;
 
   function handleSide(val: number, label: string) {
@@ -217,15 +240,37 @@ export function TechStackHoneycomb() {
               : (item.colS + (item.rowOffsetColsS ?? 0)) * stepX;
           const y = devWidth > 580 ? item.row * stepY : item.rowS * stepY;
           return (
-            <div
+            <motion.div
               key={item.label}
               role="button"
-              className="absolute top-0 left-0 transition-transform duration-200"
               style={{
                 width: `${hexSize}px`,
                 height: `${hexSize}px`,
-                transform: `translate3d(${x}px, ${y}px, 0)`,
+                // transform: `translate3d(${x}px, ${y}px, 0)`,
               }}
+              initial={{
+                opacity: 0,
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                translateX: "-50%",
+                translateY: "-50%",
+              }}
+              whileInView={{
+                opacity: 1,
+                position: "absolute",
+                top: "0",
+                left: "0",
+                translateX: `${x}px`,
+                translateY: `${y}px`,
+              }}
+              viewport={{ once: true, amount: "all" }}
+              transition={{
+                duration: HEX_DURATION[item.label],
+                ease: "easeOut",
+              }}
+              //className="absolute top-0 left-0 transition-transform duration-200"
+
               onClick={(e) => {
                 if (devWidth >= 768) return;
                 handleSide(e.clientX, item.label);
@@ -243,7 +288,7 @@ export function TechStackHoneycomb() {
               }}
             >
               <Hexagon label={item.label} width="100%" height="100%" />
-            </div>
+            </motion.div>
           );
         })}
         <AnimatePresence>
@@ -261,8 +306,86 @@ export function TechStackHoneycomb() {
   );
 }
 
-const labelFullForm = {
-  js: "JavaScript",
+type NestedLabelDetails = {
+  name: string;
+  content: string;
+};
+
+type DynamicLabelObj = {
+  [key: string]: NestedLabelDetails;
+};
+
+const labelFullForm: DynamicLabelObj = {
+  js: {
+    name: "JavaScript",
+    content:
+      "Used across Burger-Killa and KeyTypp, wiring async APIs and state on one end, and interactive client logic on the other.",
+  },
+  html: {
+    name: "HTML",
+    content:
+      "Clean, semantic page structure across Burger-Killa and KeyTypp, along with several smaller interface builds.",
+  },
+  css: {
+    name: "CSS",
+    content:
+      "Responsive styling and visual transitions across Burger-Killa and KeyTypp, plus a few standalone layout experiments.",
+  },
+  react: {
+    name: "React.js",
+    content:
+      "Built the modular UI, custom components, and state-driven interactions across KeyTypp and Burger-Killa.",
+  },
+  node: {
+    name: "Node.js",
+    content:
+      "Backend runtime powering Burger-Killa's REST API, JWT auth, and Razorpay payment flows, plus a handful of smaller server builds.",
+  },
+  tw: {
+    name: "Tailwind CSS",
+    content:
+      "Drives responsive UI, custom theme variables, and dark/light modes across KeyTypp, Burger-Killa, and several smaller builds.",
+  },
+  mongo: {
+    name: "MongoDB",
+    content:
+      "Schema design, queries, and order/user persistence for Burger-Killa, plus a handful of smaller CRUD practice apps.",
+  },
+  ex: {
+    name: "Express.js",
+    content:
+      "Structured MVC routes, role-based auth, and error handling powering Burger-Killa and a few API builds.",
+  },
+  ts: {
+    name: "TypeScript",
+    content:
+      "End-to-end type safety across Casenage and this portfolio, keeping UI state, photo-editor logic, and order/payment flows predictable.",
+  },
+  next: {
+    name: "Next.js",
+    content:
+      "Full-stack framework powering Casenage's phone-case editor, Kinde auth, Razorpay checkout, and admin order dashboard, backed by Prisma and PostgreSQL.",
+  },
+  psql: {
+    name: "PstgreSQL",
+    content:
+      "Relational database backing Casenage's orders, edited-case references, and admin status workflows via Prisma.",
+  },
+  motion: {
+    name: "Framer Motion",
+    content:
+      "Choreographs spring transitions, interactive elements, and layout animations across this portfolio and KeyTypp.",
+  },
+  python: {
+    name: "Python",
+    content:
+      "Currently learning core syntax and scripting to expand beyond JavaScript into backend tooling and AI engineering.",
+  },
+  sass: {
+    name: "Sass",
+    content:
+      "Early-stage Sass work across Natours (flexbox) and Nexter (CSS Grid), pairing responsive layouts with hover/scroll animations and validated forms.",
+  },
 };
 
 interface TechDetailModelProps {
@@ -284,25 +407,42 @@ function TechDetailModel({
   //finding the position of model window on screen: left, right or center
   let position;
   if (devWidth >= 1024) {
-    if (side === "left") position = "left-[-30%]";
-    else position = "right-[-40%]";
+    if (side === "left") position = "left-[-35%] xl:left-[-40%]";
+    else position = "right-[-40%] xl:right-[-40%]";
   } else if (devWidth >= 768) {
-    if (side === "left") position = "right-[20%]";
-    else position = "left-[20%]";
+    if (side === "left") position = "right-[-10%]";
+    else position = "left-[-10%]";
   } else {
     position = "left-[50%] translate-x-[-50%]";
   }
 
   return (
     <motion.div
+      role="tool-tip"
       initial={{ opacity: 0, scale: 0.4 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       exit={{ opacity: 0, scale: 0 }}
-      className={`absolute top-[50%] translate-y-[-50%] ${position} w-40 h-[${Math.floor(modelHeight * 1)}px] ${side === "left" ? "shadow-techstack-model-left" : side === "right" ? "shadow-techstack-model-right" : "shadow-techstack-model-center"} rounded-md`}
+      className={`${devWidth < 1024 ? "bg-(--key-hex-tooltip-bg-tab)" : "bg-(--key-hex-tooltip-bg)"} absolute top-[50%] translate-y-[-50%] ${position} w-50 xss:w-60 md:w-50  xl:w-60 h-[${Math.floor(modelHeight * 1)}px] ${side === "left" ? "shadow-techstack-model-left" : side === "right" ? "shadow-techstack-model-right" : "shadow-techstack-model-center"} rounded-md`}
     >
-      <div className="w-full h-full relative flex flex-col items-start gap-3 p-3">
-        <p className="text-lg font-semibold text-(--key-text-light)">{label}</p>
+      <div
+        className={`w-full h-full relative flex flex-col items-start gap-3 ${side === "center" ? "px-3 pb-2 pt-4" : "p-3"}`}
+      >
+        {devWidth < 768 && (
+          <button
+            onClick={() => handleToolTip(false)}
+            className="absolute top-1 right-1"
+          >
+            <IoIosClose className="size-7 text-(--key-text)" />
+          </button>
+        )}
+        <p className="text-lg font-semibold text-(--key-text-light)">
+          {labelFullForm[label].name}
+        </p>
+        <p className=" flex flex-wrap justify-start items-center gap-1 text-sm xl:text-[1rem] text-(--key-text-extra-light)">
+          <TbReportAnalytics className="" />
+          <span>{labelFullForm[label].content}</span>
+        </p>
       </div>
     </motion.div>
   );
