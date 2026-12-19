@@ -5,7 +5,7 @@ import { AiFillMail } from "react-icons/ai";
 
 import { motion } from "motion/react";
 
-const message = "Based in Jaipur • Open to Full-Time • Willing to Relocate";
+const message = "Jaipur • Open to Full-Time • Willing to Relocate";
 
 function Hero() {
   return (
@@ -165,8 +165,8 @@ function Hero() {
         <motion.p
           initial={{ y: 5, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.1, delay: 0.8, ease: "easeOut" }}
-          className="mt-5 md:mt-3 lg:mt-5 flex gap-2 justify-center md:justify-start items-center md:items-start lg:items-center text-xs lg:text-sm"
+          transition={{ duration: 0.1, delay: 0.7, ease: "easeOut" }}
+          className="mt-5 md:mt-3 lg:mt-5 font-semibold text-(--key-text-light) flex gap-2 justify-center md:justify-start items-center md:items-start lg:items-center text-xs lg:text-sm"
         >
           <MdLocationOn className="fill-(--key-primary-dark) md:size-5 lg:size-4" />
           <motion.span
@@ -174,10 +174,11 @@ function Hero() {
             initial="hidden"
             animate="visible"
             transition={{
-              delay: 0.7,
+              delay: 0.9,
               staggerChildren: 0.04,
               ease: "linear",
             }}
+            className="[word-spacing:3px]"
           >
             {message.split("").map((ch, i) => (
               <motion.span

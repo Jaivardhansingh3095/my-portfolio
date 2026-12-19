@@ -36,6 +36,8 @@ body {
   --breakpoint-sms: 36.25rem;
   --breakpoint-xs: 30rem; /* ~480px */
   --breakpoint-xss: 22.5rem; /* ~360px */
+
+  /* Text Shadows */
 }
 
 [data-theme="rise"] {
@@ -51,6 +53,7 @@ body {
   --key-primary-light: #ffa742;
   --key-primary-to: #df7700;
   --key-primary-from: #ff9114;
+  --key-primary-text-extra-dark: #c96b00;
   --key-text: #413e3f;
   --key-text-light: #5c5c5c;
   --key-text-extra-light: #898989;
@@ -155,4 +158,8 @@ body {
   box-shadow:
     0.5px 1px 2px var(--key-primary-dark),
     -0.5px 1px 3px var(--key-primary-dark);
+}
+
+@utility text-shadow-tooltip {
+  text-shadow: 0.5px 0px 1px var(--key-primary-dark);
 }

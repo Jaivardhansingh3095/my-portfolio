@@ -10,7 +10,7 @@ const keytyppStack = ["frontend", "react", "tailwind"];
 
 const divVariants: Variants = {
   offscreen: {
-    y: 30,
+    y: 40,
     opacity: 0,
   },
   onscreen: {
@@ -124,7 +124,7 @@ function Projects() {
           whileInView="onscreen"
           transition={{ duration: 0.4, ease: "easeOut" }}
           viewport={{ once: true, amount: "some" }}
-          className="mx-auto w-1/2 h-px bg-(--key-primary-light) shadow-project-border"
+          className="mx-auto w-1/2 h-px bg-(--key-primary-light)"
         />
 
         <motion.div
