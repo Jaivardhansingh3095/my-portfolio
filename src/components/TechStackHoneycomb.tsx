@@ -439,8 +439,8 @@ function TechDetailModel({
         <p className="text-lg font-semibold text-(--key-text-light)">
           {labelFullForm[label].name}
         </p>
-        <p className=" flex flex-wrap justify-start items-center gap-1 text-sm xl:text-[1rem] text-(--key-primary-text-extra-dark) text-shadow-tooltip [word-spacing:1px]">
-          <TbReportAnalytics className="size-5" />
+        <p className=" flex flex-wrap justify-start items-center gap-1 text-sm xl:text-[1rem] text-(--key-text-extra-light) [word-spacing:1px]">
+          <TbReportAnalytics className="size-5 text-(--key-primary-light)" />
           <span>{labelFullForm[label].content}</span>
         </p>
       </div>
