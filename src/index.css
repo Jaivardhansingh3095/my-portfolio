@@ -21,7 +21,7 @@ body {
   --font-storyscript: "Story Script", sans-serif;
 
   /* Add a custom extra-small breakpoint */
-  --breakpoint-sms: 36.25rem;
+  --breakpoint-sms: 36.25rem; /* ~580px */
   --breakpoint-xs: 30rem; /* ~480px */
   --breakpoint-xss: 22.5rem; /* ~360px */
 
@@ -30,7 +30,7 @@ body {
   --color-orange-light: #ff8c00;
   --color-orange-ring: #ba6600;
   --color-yellow-dark: #c3dd00;
-  --color-yellow-light: #e1ff00;
+  --color-yellow-light: #c5db1e;
   --color-yellow-ring: #94a800;
   --color-purple-dark: #9d00db;
   --color-purple-light: #be1cff;
@@ -72,7 +72,7 @@ body {
   );
   --key-card-model-shadow: color-mix(
     in srgb,
-    var(--color-gray-700) 90%,
+    var(--color-gray-600) 80%,
     transparent
   );
 }
@@ -169,13 +169,13 @@ body {
 @utility shadow-card-exp {
   box-shadow:
     0.5px 2px 2px 1px var(--color-yellow-600),
-    -0.5px 0px 8px 1px var(--color-yellow-600);
+    -0.5px 0px 4px 1px var(--color-yellow-600);
 }
 
 @utility shadow-card-model {
   box-shadow:
-    0.5px 3px 6px 2px var(--key-card-model-shadow),
-    -0.5px 0px 2px 1px var(--key-card-model-shadow);
+    0.5px 1px 2px 1px var(--key-card-model-shadow),
+    -0.5px 0px 1px 1px var(--key-card-model-shadow);
 }
 
 @utility curved-top {
