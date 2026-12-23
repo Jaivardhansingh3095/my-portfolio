@@ -6,7 +6,7 @@ import { Fragment } from "react/jsx-runtime";
 import { motion, type Variants } from "motion/react";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
-const keytyppStack = ["frontend", "react", "tailwind"];
+const keytyppStack = ["frontend", "react", "web app"];
 
 const divVariants: Variants = {
   offscreen: {
@@ -16,6 +16,7 @@ const divVariants: Variants = {
   onscreen: {
     y: 0,
     opacity: 1,
+    transition: { duration: 0.4, ease: "easeOut" },
   },
 };
 
@@ -28,10 +29,10 @@ function Projects() {
       className="mt-10 sm:mt-5 md:mt-0 xl:w-289 mx-auto px-3 sm:px-10 xl:px-2 pb-10 sm:pb-0 flex flex-col"
     >
       <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        variants={divVariants}
+        initial="offscreen"
+        whileInView="onscreen"
+        viewport={{ once: true, amount: "some" }}
         className="flex items-center gap-4 pt-10 pb-5 md:pb-10 text-xl md:text-2xl font-outfit text-(--key-text-light) font-semibold"
       >
         <span>My Work</span>
@@ -43,10 +44,6 @@ function Projects() {
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: "some" }}
-          transition={{
-            duration: 0.5,
-            ease: "easeOut",
-          }}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
@@ -120,9 +117,9 @@ function Projects() {
         </motion.div>
 
         <motion.div
+          variants={divVariants}
           initial="offscreen"
           whileInView="onscreen"
-          transition={{ duration: 0.4, ease: "easeOut" }}
           viewport={{ once: true, amount: "some" }}
           className="mx-auto w-1/2 h-px bg-(--key-primary-light)"
         />
@@ -132,10 +129,6 @@ function Projects() {
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: "some" }}
-          transition={{
-            duration: 0.5,
-            ease: "easeOut",
-          }}
           className="w-full flex lg:flex-row flex-col lg:gap-0 gap-10"
         >
           <div className="flex-1/2 flex flex-col gap-3 sm:gap-5 py-2 px-1 md:px-3">
@@ -145,7 +138,7 @@ function Projects() {
                 {keytyppStack.map((val) => (
                   <Fragment key={val}>
                     <span className={`text-sm font-light`}>{val}</span>
-                    {val !== "tailwind" && (
+                    {val !== "web app" && (
                       <span className="w-1 h-1 bg-(--key-text) rounded-full" />
                     )}
                   </Fragment>

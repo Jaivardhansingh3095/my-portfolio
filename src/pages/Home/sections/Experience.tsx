@@ -26,6 +26,18 @@ const BADGE_HOVER_CARD = [
   },
 ];
 
+const divVariants: Variants = {
+  offscreen: {
+    y: 40,
+    opacity: 0,
+  },
+  onscreen: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: "easeOut" },
+  },
+};
+
 function Experience() {
   const [badgeSelected, setBadgeSelected] = useState<string>("");
   const [openModel, setOpenModel] = useState<boolean>(false);
@@ -66,13 +78,13 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="w-full xl:w-289 h-auto md:h-screen mx-auto px-3 pt-5 pb-15 md:py-5 sm:px-10 xl:px-2 flex flex-col"
+      className="w-full xl:w-289 mx-auto px-3 pt-5 pb-20 md:pt-5  sm:px-10 xl:px-2 flex flex-col"
     >
       <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        variants={divVariants}
+        initial="offscreen"
+        whileInView="onscreen"
+        viewport={{ once: true, amount: "some" }}
         className="flex items-center gap-4 pt-10 pb-10 md:pb-5 text-xl md:text-2xl font-outfit text-(--key-text-light) font-semibold"
       >
         <span>Experience</span>
@@ -82,7 +94,13 @@ function Experience() {
       <div className="grow flex flex-col gap-10 md:py-3 md:px-10 lg:px-30 xl:px-40">
         <div className="w-full pt-5 flex flex-col gap-3">
           {/* Sub heading and time period */}
-          <div className="w-full flex gap-2 sm:gap-0 sm:justify-between items-start sm:items-center flex-col sm:flex-row">
+          <motion.div
+            variants={divVariants}
+            initial="offscreen"
+            whileInView="onscreen"
+            viewport={{ once: true, amount: "some" }}
+            className="w-full flex gap-2 sm:gap-0 sm:justify-between items-start sm:items-center flex-col sm:flex-row"
+          >
             <h4 className="font-outfit flex flex-col xs:flex-row xs:justify-start xs:items-center xs:gap-2 font-semibold sm:text-lg tracking-wide">
               <span>Technical Support Executive</span>
               <span className="w-4 flex justify-center items-center">
@@ -93,10 +111,16 @@ function Experience() {
             <p className="text-sm sm:text-[1rem] font-dmsans font-semibold text-(--key-text-extra-light)">
               1 saal 11 mas
             </p>
-          </div>
+          </motion.div>
 
           {/* Experience in a nut shell */}
-          <div className="w-full px-2 sm:px-10 py-2 ">
+          <motion.div
+            variants={divVariants}
+            initial="offscreen"
+            whileInView="onscreen"
+            viewport={{ once: true, amount: "some" }}
+            className="w-full px-2 sm:px-10 py-2 "
+          >
             <p className="text-sm sm:text-[1rem] font-semibold text-(--key-text-light) text-left [word-spacing:3px]">
               Spent 15 months troubleshooting Premiere Pro, After Effects, and
               Audition—diagnosing export failures, quality bottlenecks,
@@ -107,10 +131,16 @@ function Experience() {
               edge cases early, and build software that doesn't leave users
               guessing.
             </p>
-          </div>
+          </motion.div>
 
           {/*--------- Badge Hover card ------------------ */}
-          <div className="hidden w-full sm:flex justify-center items-center">
+          <motion.div
+            variants={divVariants}
+            initial="offscreen"
+            whileInView="onscreen"
+            viewport={{ once: true, amount: "all" }}
+            className="hidden w-full sm:flex justify-center items-center"
+          >
             <div
               ref={cardBoxRef}
               className="relative flex justify-center items-center pt-15 pb-16"
@@ -177,7 +207,7 @@ function Experience() {
                 />
               )}
             </div>
-          </div>
+          </motion.div>
 
           {/* Badge Flip Card */}
           <div className="flex sm:hidden flex-col items-center gap-10 w-full">
@@ -197,8 +227,12 @@ function Experience() {
               const isFlipped = badgeSelected === badge.badgeKey;
 
               return (
-                <div
+                <motion.div
                   key={badge.badgeKey}
+                  variants={divVariants}
+                  initial="offscreen"
+                  whileInView="onscreen"
+                  viewport={{ once: true, amount: "some" }}
                   className="w-50 xss:w-60 h-70 perspective-[1000px]"
                 >
                   <motion.div
@@ -238,7 +272,7 @@ function Experience() {
                       {badge.content}
                     </div>
                   </motion.div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

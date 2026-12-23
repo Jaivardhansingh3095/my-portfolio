@@ -38,7 +38,7 @@ body {
 }
 
 [data-theme="rise"] {
-  /* #fafbe9  #ff961f #413e3f*/
+  /* #fafbe9  #ff961f #413e3f #fefe80*/
 
   --key-bgColor: #fffff5;
   --key-bgColorTo: #fefe80;
