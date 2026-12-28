@@ -227,7 +227,7 @@ export function TechStackHoneycomb() {
   return (
     <div
       ref={containerRef}
-      className=" w-full h-full relative flex justify-center items-center"
+      className=" w-full h-full relative flex flex-col justify-center items-center"
     >
       <div
         className="relative shrink-0"
@@ -270,7 +270,6 @@ export function TechStackHoneycomb() {
                 ease: "easeOut",
               }}
               //className="absolute top-0 left-0 transition-transform duration-200"
-
               onClick={(e) => {
                 if (devWidth >= 768) return;
                 handleSide(e.clientX, item.label);
@@ -302,6 +301,7 @@ export function TechStackHoneycomb() {
           )}
         </AnimatePresence>
       </div>
+      <div className="w-full border-b-2 border-dashed border-(--key-primary-extra-light)"></div>
     </div>
   );
 }

@@ -121,7 +121,7 @@ function Projects() {
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: "some" }}
-          className="mx-auto w-1/2 h-px bg-(--key-primary-light)"
+          className="mx-auto w-1/2 h-px bg-(--key-primary-extra-light)"
         />
 
         <motion.div
