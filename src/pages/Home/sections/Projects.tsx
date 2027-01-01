@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import ImageCarousel from "../../../components/ImageCarousel";
 import { Fragment } from "react/jsx-runtime";
 import { motion, type Variants } from "motion/react";
+import ImageCarouselVerSecond from "../../../components/ImageCarouselVerSecond";
 
 const bgKillaStack = ["full stack", "mern", "web app"];
 const keytyppStack = ["frontend", "react", "web app"];
@@ -106,13 +107,10 @@ function Projects() {
               </motion.button>
             </div>
           </div>
-          <div className="lg:flex-1/2">
-            <ImageCarousel
-              lable="bk"
-              imgWidth="w-60 xs:w-80 sm:w-110"
-              imgHeight="h-45 xs:h-60 sm:h-70"
-              imgQuality="low"
-            />
+          <div className="lg:flex-1/2 px-2 sms:px-0">
+            <div className="rounded-lg w-full sms:w-120 h-50 xss:h-60 xs:h-70 sms:h-75 mx-auto shadow-img-sm-box">
+              <ImageCarouselVerSecond lable="bk" imgQuality="low" />
+            </div>
           </div>
         </motion.div>
 
@@ -187,13 +185,10 @@ function Projects() {
               </motion.button>
             </div>
           </div>
-          <div className="lg:flex-1/2">
-            <ImageCarousel
-              lable="keytypp"
-              imgWidth="w-60 xs:w-80 sm:w-110"
-              imgHeight="h-45 xs:h-60 sm:h-70"
-              imgQuality="low"
-            />
+          <div className="lg:flex-1/2 px-2 sms:px-0">
+            <div className="rounded-lg w-full sms:w-120 h-50 xss:h-60 xs:h-70 sms:h-75 mx-auto shadow-img-sm-box">
+              <ImageCarouselVerSecond lable="keytypp" imgQuality="low" />
+            </div>
           </div>
         </motion.div>
       </motion.div>

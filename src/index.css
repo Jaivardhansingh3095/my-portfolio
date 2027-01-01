@@ -143,6 +143,18 @@ body {
     -0.5px -0.5px 3px var(--key-primary-dark);
 }
 
+@utility shadow-img-lg-box {
+  box-shadow:
+    0.5px 1px 1px 1px var(--color-gray-200),
+    -0.5px 0px 2px var(--color-gray-300);
+}
+
+@utility shadow-img-sm-box {
+  box-shadow:
+    1px 3px 5px 2px var(--color-gray-300),
+    -1px 0px 2px var(--color-gray-400);
+}
+
 @utility unselectable {
   -webkit-user-select: none;
   user-select: none;
@@ -198,15 +210,6 @@ body {
     0.5px 2px 4px 1px var(--key-email-box-shadow),
     -0.5px 0px 1px 1px var(--key-email-box-shadow);
 }
-
-/* @utility bg-contact-button-span {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 154, 23, 1) 25%,
-    rgba(224, 120, 0, 1) 50%,
-    rgba(255, 154, 23, 1) 80%
-  );
-} */
 
 @utility bg-contact-button-span {
   background: rgba(255, 233, 206, 0.8);
